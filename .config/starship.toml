@@ -94,16 +94,10 @@ format = "at [$path]($style)[$read_only]($read_only_style) "
 
 # German
 "Anwendungen" = "  "
-"Schreibtisch" = "  "
 "Entwickler" = "  "
-"Dokumente" = " 󰈙 "
 "Spiele" = "  "
 "Bibliothek" = "  "
 "Filme" = "  "
-"Musik" = "  "
-"Bilder" = "  "
-"Projekte" = "  "
-"Öffentlich" = "  "
 
 [cmd_duration]
 min_time = 500

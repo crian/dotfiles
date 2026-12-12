@@ -380,7 +380,6 @@ confine_pointer = true
 blur = false
 tearing = true
 
-# A lone column spans the screen, like Hyprland's fullscreen_on_one_column.
 [[window_rule]]
 match.is_alone = true
 default_scrolling_extent = 1.0
