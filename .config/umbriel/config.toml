@@ -1,0 +1,403 @@
+# Umbriel configuration
+# Reference: https://docs.noctalia.dev/umbriel/
+
+# ==============================================================================
+# Includes
+
+[include.optional]
+files = ["noctalia.toml"]
+
+# ==============================================================================
+# General
+
+[general]
+autostart = ["noctalia"]
+show_cheatsheet = false
+
+# ==============================================================================
+# Outputs
+
+[output.DP-1]
+mode = "2560x1440@165"
+position = [0, 0]
+scale = 1.0
+vrr = "fullscreen"
+tearing = true
+hdr = "off"
+sdr_transfer = "gamma22"
+color_profile = "none"     # Panel is sRGB; skip conversion staging.
+sdr_gamut = "srgb"
+bit_depth = 10
+
+# ==============================================================================
+# Appearance
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+outer_border_width = 0
+corner_radius = 12
+drag_opacity = 0.75
+opaque_fullscreen = true
+
+[appearance.blur]
+enabled = true
+optimized = false          # Live blur instead of cached wallpaper blur.
+passes = 2
+radius = 5
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 1.1
+
+[appearance.shadow]
+enabled = true
+softness = 10
+offset_x = 2
+offset_y = 2
+
+# ==============================================================================
+# Animation
+
+[animation]
+enabled = true
+
+[animation.beziers]
+almostLinear = [0.5, 0.5, 0.75, 1.0]
+quick = [0.15, 0.0, 0.1, 1.0]
+overshot = [0.05, 0.9, 0.1, 1.05]
+smoothOut = [0.36, 0.0, 0.66, -0.56]
+fluent = [0.0, 0.0, 0.2, 1.0]
+
+# Opening: content popin with a bounce, see effects/popin.glsl.
+[animation.windows_in]
+enabled = true
+curve = "spring:0.55,900"   # damping < 1 overshoots
+effect = "popin"
+
+# Closing: slide out to the right, see effects/slide.glsl.
+[animation.windows_out]
+enabled = true
+duration_ms = 250
+curve = "smoothOut"
+effect = "slide"
+
+[animation.windows_move]
+enabled = true
+duration_ms = 320
+curve = "easeoutquint"
+
+[animation.windows_resize]
+enabled = true
+duration_ms = 320
+curve = "easeoutquint"
+
+[animation.windows_minimize]
+enabled = true
+duration_ms = 240
+curve = "easeoutquint"
+scale = 0.5
+
+[animation.windows_opacity]
+enabled = true
+duration_ms = 303
+curve = "quick"
+
+[animation.layers]
+enabled = true
+duration_ms = 160
+curve = "almostLinear"
+
+[animation.workspaces]
+enabled = true
+duration_ms = 360
+curve = "overshot"
+style = "slide"
+
+[animation.scratchpad]
+enabled = true
+duration_ms = 360
+curve = "overshot"
+dim = 0.42
+blur = false
+
+[animation.overview]
+enabled = true
+duration_ms = 420
+curve = "quick"
+workspace_curve = "quick"
+
+[animation.dialogs]
+enabled = true
+duration_ms = 150
+curve = "fluent"
+dim = 0.3
+
+[animation.border]
+enabled = true
+duration_ms = 250
+curve = "easeoutquint"
+
+[animation.dim_unfocused]
+enabled = true
+duration_ms = 250
+curve = "easeoutquint"
+dim = 0.2
+
+# ==============================================================================
+# Effects
+
+[effects.preset.slide]
+kind = "animation"
+shader = "effects/slide.glsl"
+
+# Native popin clamps the progress, so the bounce needs a shader.
+[effects.preset.popin]
+kind = "animation"
+shader = "effects/popin.glsl"
+
+# ==============================================================================
+# Input
+
+[input]
+middle_click_paste = true
+
+[input.keyboard]
+layout = "eu"
+numlock_toggle = false
+
+[input.mouse]
+accel_profile = "flat"
+sensitivity = 0.0
+
+[input.focus]
+follows_mouse = "off"   # "off", "sloppy", or "always".
+
+[input.cursor]
+theme = "Adwaita"
+size = 24
+hardware_cursor = true
+follows_focus = false
+hide_when_typing = false
+hide_timeout_ms = 0
+hide_on_touch = true
+
+# ==============================================================================
+# Keybinds
+# This table replaces the built-in bind set; list every bind you want.
+
+[keybinds]
+
+# Applications and session
+"Mod+Return" = { action = "spawn ghostty", repeat = false }
+"Mod+Shift+Return" = { action = "spawn-floating ghostty", repeat = false }
+"Mod+B" = { action = "spawn chromium", repeat = false }
+"Mod+Shift+B" = { action = "spawn chromium --incognito", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Shift+W" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# Window switcher through Noctalia (held open while Alt is down).
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
+
+# Print opens the menu, Shift+Print captures a region and annotates it.
+"Print" = { action = "spawn noctalia msg panel-toggle crian/screenshot-menu:panel", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-region --annotate", repeat = false }
+
+# Media, volume and brightness, routed through Noctalia for its OSDs.
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Focus and movement
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+F1" = "window-focus-next"
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+
+# Window state and layout
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+"Mod+Comma" = "window-consume-left"
+"Mod+Period" = "window-consume-right"
+"Mod+Ctrl+Comma" = "window-consume-from-left"
+"Mod+Ctrl+Period" = "window-consume-from-right"
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+"Mod+O" = { action = "overview-toggle", repeat = false }
+
+# Cycle the active workspace through scrolling, dwindle, master, stacking.
+"Mod+Shift+L" = "workspace-set-layout toggle"
+
+# Arrange a stacking workspace once with a temporary layout.
+"Mod+Alt+1" = "workspace-arrange scrolling"
+"Mod+Alt+2" = "workspace-arrange dwindle"
+"Mod+Alt+3" = "workspace-arrange master"
+
+# Workspaces
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+# Scratchpads
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Space" = "scratchpad-toggle"
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+"Mod+Tab" = "scratchpad-focus-next"
+
+# Noctalia bar
+"Mod+Ctrl+Shift+B" = { action = "spawn noctalia msg bar-hide", repeat = false }
+"Mod+Ctrl+B" = { action = "spawn noctalia msg bar-show", repeat = false }
+
+# ==============================================================================
+# Layout
+
+[layout]
+mode = "scrolling"         # "scrolling", "dwindle", "master", or "stacking".
+gap = 8
+extent_presets = [0.333, 0.5, 0.667, 1.0]
+
+[layout.dwindle]
+preserve_split = false
+new_toward_cursor = false
+
+[layout.master]
+position = "left"
+default_width_fraction = 0.50
+new_on_top = false
+new_becomes_master = false
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_underfull_strip = true
+center_focused = "never"
+center_on_overview_select = false
+
+# ==============================================================================
+# Window rules
+# Rules combine in order; later values override earlier ones.
+# https://docs.noctalia.dev/umbriel/window-rules/
+
+[[window_rule]]
+blur = true
+
+# Floating Ghostty opens at its configured 120x35 cells instead of inheriting
+# the geometry of the last Ghostty window.
+[[window_rule]]
+match.app_id = "^com[.]mitchellh[.]ghostty$"
+default_floating_size_px = { width = 976, height = 611 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+# Portal file choosers open as ordinary floating windows.
+[[window_rule]]
+match.app_id = "^xdg-desktop-portal-gtk$"
+attach_to_parent = false
+default_floating = true
+default_maximize = false
+default_floating_size_px = { width = 900, height = 640 }
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+[[window_rule]]
+match.app_id = "^(steam_app_.*|cs2)$"
+default_fullscreen = true
+confine_pointer = true
+blur = false
+tearing = true
+
+[[window_rule]]
+match.content_type = "game"
+default_fullscreen = true
+confine_pointer = true
+blur = false
+tearing = true
+
+# A lone column spans the screen, like Hyprland's fullscreen_on_one_column.
+[[window_rule]]
+match.is_alone = true
+default_scrolling_extent = 1.0
+
+# ==============================================================================
+# Layer rules
+
+[[layer_rule]]
+match.namespace = "^noctalia-(window-switcher|notification|osd|bar-[^\"]+|panel|attached-panel|dock)$"
+blur = true
+blur_ignore_alpha = 0.5
+blur_popups = true
+
+# ==============================================================================
+# Hot corners
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"

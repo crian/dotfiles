@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# Colors for terminal output
+GREEN='\033[0;32m'
+NC='\033[0m'
+
+REPORT_FILE="arch_bugreport_$(date +%Y%m%d_%H%M%S).txt"
+
+echo -e "${GREEN}Collecting system information...${NC}"
+echo "=== SYSTEM INFORMATION ===" > "$REPORT_FILE"
+inxi -Fz >> "$REPORT_FILE"
+
+echo -e "${GREEN}Collecting list of installed packages...${NC}"
+echo -e "\n=== INSTALLED PACKAGES ===" >> "$REPORT_FILE"
+pacman -Qqe >> "$REPORT_FILE"
+
+echo -e "${GREEN}Collecting recent boot logs (journalctl)...${NC}"
+echo -e "\n=== LAST BOOT LOGS ===" >> "$REPORT_FILE"
+journalctl -b -0 -n 200 >> "$REPORT_FILE"
+
+echo -e "${GREEN}Collecting kernel messages (dmesg)...${NC}"
+echo -e "\n=== KERNEL MESSAGES (DMESG) ===" >> "$REPORT_FILE"
+dmesg | tail -n 100 >> "$REPORT_FILE"
+
+echo ""
+echo "--------------------------------------------------"
+echo -e "Bug report successfully created: ${GREEN}$REPORT_FILE${NC}"
+echo "You can now share this file in the Arch forums, IRC, or pastebins."
+echo "Sensitive data (like MAC addresses) was already masked by inxi."
+echo "--------------------------------------------------"

@@ -1,0 +1,44 @@
+# --- FONTS ---
+font-family = "Geist Mono"
+font-size = 10.0
+font-style = medium
+
+# --- STYLE ---
+theme = noctalia
+background-opacity = 0.90
+background-blur = true
+
+# --- SHADERS ---
+custom-shader = ~/.config/ghostty/shaders/cursor_warp.glsl
+custom-shader-animation = always
+
+# --- CURSOR ---
+cursor-style = "block"
+cursor-style-blink = false
+
+# --- WINDOW ---
+window-width = 120
+window-height = 35
+window-padding-x = 6
+window-padding-y = 6
+window-decoration = client
+gtk-single-instance = true
+mouse-hide-while-typing = true
+
+# --- SCROLLBACK & MOUSE ---
+scrollback-limit-lines = 20000
+copy-on-select = both
+link-url = true
+
+# --- SHELL & INTEGRATION ---
+command = "fish"
+shell-integration = detect
+shell-integration-features = no-cursor,ssh-env
+clipboard-read = allow
+clipboard-write = allow
+
+# --- KEYBINDS ---
+keybind = performable:ctrl+c=copy_to_clipboard
+keybind = performable:ctrl+v=paste_from_clipboard
+
+async-backend = epoll

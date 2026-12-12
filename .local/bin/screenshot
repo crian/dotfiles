@@ -1,0 +1,58 @@
+#!/bin/bash
+# Screenshot script for grimblast with save to Pictures/Screenshots/
+
+SCREENSHOT_DIR="$HOME/Pictures/Screenshots"
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+FILENAME="screenshot_${TIMESTAMP}.png"
+
+# Show usage/help
+usage() {
+    echo "Usage: $(basename "$0") [OPTIONS]"
+    echo ""
+    echo "Options:"
+    echo "  -h, --help       Show this help message"
+    echo "  -f, --full       Capture the entire screen (all outputs)"
+    echo "  -a, --area       Capture a selected area (default)"
+    echo ""
+    echo "Examples:"
+    echo "  $(basename "$0")           # Capture selected area"
+    echo "  $(basename "$0") --area    # Capture selected area"
+    echo "  $(basename "$0") --full    # Capture entire screen"
+}
+
+# Parse arguments
+MODE="screen"
+
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        -f|--full)
+            MODE="screen"
+            shift
+            ;;
+        -a|--area)
+            MODE="area"
+            shift
+            ;;
+        *)
+            echo "Unknown option: $1"
+            usage
+            exit 1
+            ;;
+    esac
+done
+
+# Ensure directory exists
+mkdir -p "$SCREENSHOT_DIR"
+
+# Take screenshot and save
+if [[ "$MODE" == "screen" ]]; then
+    # Capture entire screen (all visible outputs)
+    grimblast --notify copysave screen "${SCREENSHOT_DIR}/${FILENAME}"
+else
+    # Capture selected area with freeze
+    grimblast --freeze --notify copysave area "${SCREENSHOT_DIR}/${FILENAME}"
+fi

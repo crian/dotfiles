@@ -1,0 +1,85 @@
+// Fastfetch theme for Gambit (Tokyo Night)
+// Accent: Blue (#7aa2f7)
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "source": "$HOME/.config/fastfetch/logos/archlinux.png",
+    "height": 15,
+    "padding": {
+      "top": 1,
+      "right": 2,
+    },
+  },
+  "display": {
+    "separator": " ",
+  },
+  "modules": [
+    {
+      "key": "╭───────────╮",
+      "type": "custom",
+    },
+    {
+      "key": "│ {#33}{icon} distro  {#keys}│",
+      "type": "os",
+    },
+    {
+      "key": "│ {#34} kernel  {#keys}│",
+      "type": "kernel",
+    },
+    {
+      "key": "│ {#35}󰏗 pkgs    {#keys}│",
+      "type": "packages",
+    },
+    {
+      "key": "│ {#36}󰖲 wm      {#keys}│",
+      "type": "wm",
+    },
+    {
+      "key": "│ {#37} term    {#keys}│",
+      "type": "terminal",
+    },
+    {
+      "key": "│ {#33} shell   {#keys}│",
+      "type": "shell",
+    },
+    {
+      "key": "│ {#34}󰚚 board   {#keys}│",
+      "type": "board",
+    },
+    {
+      "key": "│ {#35}󰍛 cpu     {#keys}│",
+      "type": "cpu",
+      "showPeCoreCount": true,
+    },
+    {
+      "key": "│ {#36}󰢮 gpu     {#keys}│",
+      "type": "gpu",
+    },
+    {
+      "key": "│ {#37}󰹑 display {#keys}│",
+      "type": "display",
+    },
+    {
+      "key": "│ {#33} memory  {#keys}│",
+      "type": "memory",
+    },
+    {
+      "key": "│ {#34}󰉉 disk    {#keys}│",
+      "type": "disk",
+      "folders": "/",
+    },
+    {
+      "key": "├───────────┤",
+      "type": "custom",
+    },
+    {
+      "key": "│ {#35} colors  {#keys}│",
+      "type": "colors",
+      "symbol": "circle",
+    },
+    {
+      "key": "╰───────────╯",
+      "type": "custom",
+    },
+  ],
+}

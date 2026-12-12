@@ -1,0 +1,96 @@
+#!/bin/bash
+# webapp-install - Create a desktop launcher for a web app
+# Usage: webapp-install <name> <url> [icon] [custom-exec] [mime-types] [categories]
+# If name/url/icon are omitted, the script will prompt for them.
+
+set -e
+
+ICON_DIR="$HOME/.local/share/applications/icons"
+mkdir -p "$ICON_DIR"
+
+# Interactive mode if less than 3 arguments
+if (( $# < 3 )); then
+    INTERACTIVE=true
+    echo -e "\e[32mLet's create a new web app you can start with the app launcher.\n\e[0m"
+    read -rp "Name> " APP_NAME
+    read -rp "URL> " APP_URL
+    # Ensure URL has a scheme
+    if [[ ! $APP_URL =~ ^[a-zA-Z][a-zA-Z0-9+.-]*:// ]]; then
+        APP_URL="https://$APP_URL"
+    fi
+    # Try to fetch favicon automatically
+    FAVICON_URL="https://www.google.com/s2/favicons?domain=${APP_URL}&sz=128"
+    if curl -fsSL -o "$ICON_DIR/${APP_NAME}.png" "$FAVICON_URL" 2>/dev/null && [[ -s "$ICON_DIR/${APP_NAME}.png" ]]; then
+        ICON_REF="${APP_NAME}.png"
+        echo "Favicon downloaded and saved as $ICON_REF"
+    else
+        echo "Could not fetch favicon automatically."
+        read -rp "Icon URL> " ICON_REF
+    fi
+    read -rp "Custom exec (optional)> " CUSTOM_EXEC
+    read -rp "Mime types (optional, semicolon separated)> " MIME_TYPES
+    read -rp "Categories (optional, semicolon separated)> " CATEGORIES
+else
+    INTERACTIVE=false
+    APP_NAME="$1"
+    APP_URL="$2"
+    if [[ ! $APP_URL =~ ^[a-zA-Z][a-zA-Z0-9+.-]*:// ]]; then
+        APP_URL="https://$APP_URL"
+    fi
+    ICON_REF="$3"
+    CUSTOM_EXEC="$4"   # optional custom exec command
+    MIME_TYPES="$5"    # optional mime types
+fi
+
+# Validate required fields
+if [[ -z $APP_NAME || -z $APP_URL ]]; then
+    echo "Error: You must set app name and app URL!" >&2
+    exit 1
+fi
+
+# Resolve icon path
+if [[ -z $ICON_REF ]]; then
+    ICON_REF="https://www.google.com/s2/favicons?domain=${APP_URL}&sz=128"
+fi
+
+if [[ $ICON_REF =~ ^https?:// ]]; then
+    ICON_PATH="$ICON_DIR/${APP_NAME}.png"
+    if ! curl -fsSL -o "$ICON_PATH" "$ICON_REF" || [[ ! -s $ICON_PATH ]]; then
+        echo "Error: Failed to download icon." >&2
+        exit 1
+    fi
+else
+    ICON_PATH="$ICON_DIR/$ICON_REF"
+fi
+
+# Determine exec command
+EXEC_COMMAND="${CUSTOM_EXEC:-chromium --app=$APP_URL}"
+
+# Create .desktop file
+DESKTOP_FILE="$HOME/.local/share/applications/${APP_NAME}.desktop"
+cat > "$DESKTOP_FILE" <<EOF
+[Desktop Entry]
+Version=1.0
+Name=$APP_NAME
+Comment=$APP_NAME
+Exec=$EXEC_COMMAND
+Terminal=false
+Type=Application
+Icon=$ICON_PATH
+StartupNotify=true
+EOF
+
+# Add mime types if provided
+if [[ -n $MIME_TYPES ]]; then
+    echo "MimeType=$MIME_TYPES" >> "$DESKTOP_FILE"
+fi
+# Add categories if provided
+if [[ -n $CATEGORIES ]]; then
+    echo "Categories=$CATEGORIES" >> "$DESKTOP_FILE"
+fi
+
+chmod +x "$DESKTOP_FILE"
+
+if [[ $INTERACTIVE == true ]]; then
+    echo -e "\nYou can now find $APP_NAME using the app launcher (SUPER + SPACE)\n"
+fi

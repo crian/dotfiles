@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -u
+
+[ $# -gt 0 ] || {
+    echo "Usage: game-perf <command> [args...]  (Steam: game-perf %command%)" >&2
+    exit 1
+}
+
+SCX_STARTED=0
+
+cleanup() {
+    if [ "$SCX_STARTED" -eq 1 ]; then
+        echo "Game closed. Restoring default system scheduler..."
+        scxctl stop || true
+    fi
+}
+trap cleanup EXIT
+
+if scxctl start --sched lavd --args=--performance \
+    || scxctl switch --sched lavd --args=--performance; then
+    SCX_STARTED=1
+else
+    echo "Warning: could not start scx scheduler, continuing without it" >&2
+fi
+
+INHIBIT=()
+if [ -z "${GAME_LAUNCHER_SCREENSAVER_ON:-}" ]; then
+    INHIBIT=(systemd-inhibit --what=idle:sleep --why="Gaming session in progress")
+fi
+
+"${INHIBIT[@]}" powerprofilesctl launch -p performance -r "Launched via game-perf script" -- "$@"
