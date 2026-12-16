@@ -18,7 +18,7 @@ color-link error "#f7768e"
 color-link todo "#9ece6a"
 
 color-link selection "#8aafff,#364364"
-color-link cursor-line "#15161e"
+color-link cursor-line "#000000"
 color-link line-number "#5d6682"
 color-link current-line-number "#c0caf5"
 

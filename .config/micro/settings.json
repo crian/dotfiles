@@ -1,22 +1,3 @@
 {
-    // --- Visuals ---
-    "colorscheme": "noctalia",      // Primary colorscheme
-    "truecolor": "on",              // Enables 24-bit RGB color support
-    "scrollbar": true,              // Show scrollbar
-    "diffgutter": true,             // Show git changes in the gutter (+)
-    "ruler": true,                  // Show the vertical column ruler
-
-    // --- Behavior ---
-    "autosu": true,                 // Automatically saves with sudo if permissions are denied
-    "mkparents": true,              // Automatically creates missing parent directories on save
-    "savehistory": true,            // Remembers undo history and cursor position after closing
-    "softwrap": true,               // Soft wrap lines instead of horizontal scrolling
-    "clipboard": "terminal",        // Use system clipboard
-    "mouse": true,                  // Enable mouse support
-    "tabsize": 4,
-    "tabstospaces": true,           // Use spaces instead of tabs
-
-    // --- Status Bar ---
-    "statusformatl": "$(filename) $(modified) $(status.paste)",
-    "statusformatr": "($(line),$(col)) | ft:$(opt:filetype) | $(opt:encoding)"
+  "colorscheme": "noctalia"
 }
