@@ -189,8 +189,8 @@ hide_on_touch = true
 [keybinds]
 
 # Applications and session
-"Mod+Return" = { action = "spawn ghostty", repeat = false }
-"Mod+Shift+Return" = { action = "spawn-floating ghostty", repeat = false }
+"Mod+Return" = { action = "spawn monstar", repeat = false }
+"Mod+Shift+Return" = { action = "spawn-floating monstar", repeat = false }
 "Mod+B" = { action = "spawn chromium", repeat = false }
 "Mod+Shift+B" = { action = "spawn chromium --incognito", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
@@ -329,10 +329,10 @@ center_on_overview_select = false
 [[window_rule]]
 blur = true
 
-# Floating Ghostty opens at its configured 120x35 cells instead of inheriting
-# the geometry of the last Ghostty window.
+# Floating Monstar opens at its configured 120x35 cells instead of inheriting
+# the geometry of the last Monstar window.
 [[window_rule]]
-match.app_id = "^com[.]mitchellh[.]ghostty$"
+match.app_id = "^dev[.]rockorager[.]monstar$"
 default_floating_size_px = { width = 976, height = 611 }
 
 [[window_rule]]
