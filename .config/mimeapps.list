@@ -30,6 +30,7 @@ image/x-xbitmap=org.gnome.Loupe.desktop
 image/x-xpixmap=org.gnome.Loupe.desktop
 x-scheme-handler/discord=vesktop.desktop
 text/plain=org.gnome.TextEditor.desktop
+x-scheme-handler/pi-gpui=pi-gpui.desktop
 
 [Added Associations]
 application/pdf=org.gnome.Papers.desktop;
